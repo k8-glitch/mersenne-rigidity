@@ -46,3 +46,7 @@ Please report mathematical errors, reproduction failures, or relevant prior work
 [Verify Lean proof](https://github.com/k8-glitch/mersenne-rigidity/actions/workflows/verify.yml) runs on changes to the proof, verification script, or workflow, and on pull requests affecting those files. Each run checks the proof with the pinned mathlib revision and checks the reported axioms of the main theorem against `propext`, `Classical.choice`, and `Quot.sound`. The run page provides the execution log and result.
 
 The manuscript carries its original August 26, 2026 date. The repository publication date is November 22, 2026.
+
+## December 2026 follow-up research
+
+[17 December research note and reproducible finite checks](research/2026-12-17/README.md). This separate AI-generated note presents partial results and limitations; the infinitude and finitude of Mersenne primes remain unproved. It is not covered by the original theorem's Lean verification.
