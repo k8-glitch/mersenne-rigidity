@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\sfpart}{\operatorname{sf}}
+\title{Two-frequency weights and correlation tests for Mersenne numbers\\[3pt]\large Partial results and limitations}
+\author{Yuto Niwa}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an odd prime exponent $p$, put $M=2^p-1$. We describe two elementary constructions distinguishing prime from composite $M$: a nonnegative Fourier weight equal to one in the prime case and $O(p^{-2})$ in the composite case, and three fixed samples whose off-diagonal correlations cannot all be small in the composite case. We include an obstruction to deducing a fixed-coordinate parity statement from aggregate representation counts and summarize the status of complementary approaches. The remaining obstacle is an independent distribution estimate over prime exponents. Neither infinitude nor finitude of Mersenne primes is established. This is an AI-generated research note; the proofs below are written out for inspection, have not been peer reviewed or formally checked in Lean, and no priority or novelty claim is made.
+\end{abstract}
+\section{Set-up}
+Let $p$ be an odd prime and let $I_p=\ind_{\{M\text{ prime}\}}$. Every prime divisor $q$ of $M$ satisfies $\ord_q(2)=p$, hence $q=2ph+1$ for some positive integer $h$. Since $2$ has odd order in $(\mathbb Z/q\mathbb Z)^\times$, it is a square there. The supplementary law for the Legendre symbol gives $q\equiv1$ or $7\pmod8$. Also $M\equiv7\pmod8$.
+If $M=q^a$ with $a>1$, an even $a$ contradicts the congruence modulo $8$. An odd $a>1$ would make $(q^a+1)/(q+1)$ an odd integer greater than one dividing $2^p$, which is impossible. Thus a composite $M$ has at least two distinct prime divisors.
+\section{A two-frequency weight}
+Define, for $0\le n<M$,
+\[
+ K_m=\frac{\gcd(m,M)-1}{2}\pmod 2,\qquad
+ H(n)=\sum_{m=1}^n K_m\pmod2,
+\]
+and, for positive odd $k$,
+\[
+ G_k=\frac{1}{M}\sum_{n=0}^{M-1}(-1)^{H(n)}
+                e^{\pi i k n/M},\qquad
+ U_k=\frac{1}{M}\sum_{n=0}^{M-1}e^{\pi i k n/M}.
+\]
+The geometric series defining $U_k$ is nonzero, because $k$ is odd. Put $V_p=|G_1G_{2p+1}/(U_1U_{2p+1})|^2$.
+\begin{theorem}\label{thm:fourier}
+For every odd prime $p$,
+\[
+ 0\le V_p-I_p\le\frac{(\pi/2)^4}{(2p+1)^2}.
+\]
+\end{theorem}
+\begin{proof}
+If $M$ is prime then $K_m=0$ for $1\le m<M$, so $V_p=1$.
+For general $M$, the map $d\mapsto(-1)^{(d-1)/2}$ on positive odd integers is multiplicative. Consequently
+\[
+ H(n)\equiv\sum_{\substack{q^a\parallel M\\q\equiv7\ (8)}}\;
+        \sum_{j=1}^a \lfloor n/q^j\rfloor\pmod2.
+\]
+For odd $q$, $\lfloor n/q^j\rfloor\equiv n-(n\bmod q^j)\pmod2$.
+Because the total multiplicity of the $7\pmod8$ prime divisors of $M$ is odd, the common $(-1)^n$ in the sign can be absorbed into the exponential, with $b=(M+k)/2$. For $P=q^a\parallel M$ let $T$ be any inverse of $M/P$ modulo $P$. The Chinese remainder theorem yields
+\[
+ G_k=\prod_{q^a\parallel M}C_{q,k},\qquad
+ C_{q,k}=\frac1P\sum_{u=0}^{P-1}g_q(u)e^{2\pi i bTu/P},
+\]
+where $g_q(u)=1$ for $q\equiv1\pmod8$, and otherwise
+$g_q(u)=(-1)^{\sum_{j=1}^a(u\bmod q^j)}$.
+If some divisor $q\equiv1\pmod8$ occurs, then $C_{q,1}=0$ since $q\nmid bT$ for $k=1$, and the desired estimate follows in the composite case.
+For $q\equiv7\pmod8$, write $u=u_0+q^{a-1}v$ with $0\le u_0<q^{a-1}$ and $0\le v<q$. The dependence on the last digit $v$ contributes a normalized geometric sum with ratio $-e^{2\pi i bT/q}$. This gives
+\[
+ |C_{q,k}|\le\frac1{q|\cos(\pi bT/q)|}
+ =\frac1{q|\sin(\pi r_k/(2q))|}
+ \le\frac1{|r_k|},
+\]
+where $r_k$ is the odd representative of $kT\bmod q$ with $|r_k|\le q$ (choose either of $\pm q$ if the residue is zero). The equality follows since $2bT-r_k$ is an odd multiple of $q$, and the final inequality is $\sin x\ge2x/\pi$ on $[0,\pi/2]$.
+Put $r=r_1$, $t=r_{2p+1}$. These are odd, so $t=(2p+1)r-2qd$ for an integer $d$. Writing $q=2ph+1$ gives
+\[
+ ht-(h-1)r=q(r-2hd).
+\]
+The right side has absolute value at least $q$. Thus
+$h(|r|+|t|)\ge q+|r|>2ph$.
+Since both absolute values are positive odd integers, $|r|+|t|\ge2p+2$ and $|rt|\ge|r|+|t|-1\ge2p+1$.
+Taking the product over prime divisors in the all-$7\pmod8$ case gives
+$|G_1G_{2p+1}|\le(2p+1)^{-\omega(M)}$, where $\omega(M)$ counts distinct prime divisors.
+For composite $M$, the set-up gives $\omega(M)\ge2$.
+Finally,
+\[
+ |U_k|=\frac1{M|\sin(\pi k/(2M))|}\ge\frac2{\pi k}.
+\]
+Inserting $k=1,2p+1$ proves the estimate.
+\end{proof}
+\begin{corollary}
+For an integer $X\ge5$ and any finite set $S$ of prime exponents $p\ge X$,
+\[
+ 0\le\sum_{p\in S}V_p-\sum_{p\in S} I_p
+ \le\frac{\pi^4}{64(X-1)}.
+\]
+In particular, infinitude follows if there are arbitrarily large $X$ for which a finite such set has $\sum_{p\in S} V_p>\pi^4/(64(X-1))$.
+\end{corollary}
+\begin{proof}
+Sum Theorem~\ref{thm:fourier}, bound $(2p+1)^{-2}$ by $(4p^2)^{-1}$, and use $\sum_{m\ge X}m^{-2}\le1/(X-1)$. If the stated strict inequality holds, some $I_p=1$. Arbitrarily large $X$ then force unbounded prime exponents.
+\end{proof}
+The corollary does not supply the requisite lower bound. The weight is defined without a primality predicate; evaluating its distribution is still an open step in this approach.
+\section{Three fixed correlation samples}
+Let $P=\rad(M)$, and let $Q$ be the squarefree part of $M$ (so $M=Qf^2$ for some integer $f$). For units $x\pmod M$ define
+\[
+ f_p(x)=\prod_{q\mid P}\left(1+\left(\frac{x}{q}\right)\right)
+                 -1-\left(\frac{x}{Q}\right),
+\]
+where the product is over distinct primes and the last symbol is the Jacobi symbol. For $1\le i<p$ put $x_i=2^i-1$. These are units, and differences $x_i-x_j$ for distinct indices are units, by $\ord_q(2)=p$ for all $q\mid M$.
+Since $Q\equiv7\pmod8$ and
+$x_{p-i}\equiv-2^{-i}x_i\pmod M$, the two Jacobi symbols of $x_i,x_{p-i}$ modulo $Q$ have opposite signs. On the negative side at least one local Legendre symbol is negative, and $f_p$ is zero. Write $K=2^{\omega(M)-1}$. The positive side yields either $2K-2$ or $-2$. In particular
+\[
+ a_i=\frac{f_p(x_i)+f_p(x_{p-i})}{2}\in\{K-1,-1\},\qquad
+ f_p(x_i)f_p(x_{p-i})=0.
+\]
+If $M$ is prime, all these values are zero, directly from the definition. If $M$ is composite, $K$ is even, so every $a_i$ is an odd integer.
+For $B\subseteq\{1,\ldots,(p-1)/2\}$ let $C(B)$ be the sum of $f_p(x_i)f_p(x_j)$ over ordered distinct positions $i,j$ in $B\cup(p-B)$. Put $S_B=\sum_{i\in B}a_i$ and $E_B=\sum_{i\in B}a_i^2$. Then
+\[
+ C(B)=4(S_B^2-E_B).
+\]
+\begin{theorem}\label{thm:corr}
+Let $B_1,B_2$ be disjoint subsets of $\{1,\dots,(p-1)/2\}$ of equal cardinality $n\ge1$. If $M$ is composite, then
+\[
+ \max\{|C(B_1)|,|C(B_2)|,|C(B_1\cup B_2)|\}\ge8n/5.
+\]
+If $M$ is prime, all three correlations vanish.
+\end{theorem}
+\begin{proof}
+In the composite case $E_{B_j}\ge n$. If all three absolute correlations were less than $8n/5$, then for $j=1,2$ one would have $|S_{B_j}|^2>3n/5$. But
+\[
+ C(B_1\cup B_2)-C(B_1)-C(B_2)=8S_{B_1}S_{B_2}.
+\]
+The absolute value of the left side would be less than $24n/5$ and the right side greater than $24n/5$, a contradiction. The prime case follows from the definition.
+\end{proof}
+Taking consecutive blocks of length $n=\lfloor(p-1)/4\rfloor$ (for $p\ge5$) fixes the samples using only $p$. Even after normalizing by the square of the number of positions, the largest absolute correlation is at least $1/(10n)$ in the composite case. This avoids an exponentially small signal from certain one-exponent complete averages. It gives no independent estimate of the frequency of small correlations across different prime exponents.
+\section{An obstruction for aggregate counts}
+For odd $n\ge3$, let $H_n(u)$ count positive odd pairs $a,b$ with $\gcd(a,b)=1$ and $u^2+4a^2+3b^2=2^n$. A previously reported Lean criterion is $H_n(1)$ odd if and only if $2^n-1$ is prime.
+Aggregate prefix sums over odd $u\le U$ for $U\ge3$ do not determine the value at $u=1$: swapping the values at $1$ and $3$ leaves every such sum unchanged. The same applies if another indicator is swapped simultaneously. This is a statement about the information in the aggregates; the swapped arrays need not be realizable by integer solutions.
+Two finite, actual-arithmetic checks illustrate the gap:
+\begin{itemize}
+\item $2^{59}-1=179951\cdot3203431780337$. The first factor is prime and $(-3)^{89975}\equiv-1\pmod{179951}$. If this prime divides $4a^2+3b^2$, it must divide both $a$ and $b$. Thus $H_{59}(1)=0$. Yet $2^{59}-7^2=1063\cdot74713\cdot7258390081$, a product of distinct primes all congruent to $1\pmod3$.
+\item $2^{37}-1=223\cdot616318177$, also a product of distinct primes congruent to $1\pmod3$. Direct finite enumeration gives precisely two primitive positive odd pairs at $u=1$, $(185341,3357)$ and $(142357,137085)$.
+\end{itemize}
+Thus the existence of off-coordinate sieve survivors, or even a survivor at the designated coordinate for this almost-prime sieve, cannot guarantee odd parity at $u=1$. The companion code checks the stated finite examples. These examples do not disprove any infinitude assertion.
+\section{Status of other approaches and remaining work}
+The following is a status summary of the December 14--17 research archive, with claims outside the preceding proofs deliberately kept separate.
+\begin{itemize}
+\item Earlier formalization: the saved Lean source and successful logs reported for \texttt{Ternary.criterion}, \texttt{Ternary.parity\_prime} and \texttt{Ternary.unbounded\_iff} were inspected. The latter is an equivalence with unbounded odd-parity indices. \texttt{ProbeAverage.infinite\_of\_windows} assumes both an arithmetic certificate hypothesis (\texttt{hc}) and a window lower bound (\texttt{hl}). These hypotheses have not been discharged by that formal proof. The archived final aggregate is a union of checks covering 976 modules and 4,127 declarations, not a fresh whole-project rebuild. The Lean environment was not available for rechecking here.
+\item A class-number weighting draft sets $W_p=\ind_{\{H_p\text{ odd}\}}H_p/T_p$, where $H_p$ is the total number of classes including imprimitive forms of discriminant $-(2^p-1)$ and $T_p$ is the sum of squared contents of representatives. The draft estimates $\sum_{X<p\le2X}(W_p-I_p)\ll\log\log(3X)/\log^2X$ using order class-number formulas, genus theory and an upper-bound sieve. It remains a provisional paper argument pending independent verification of all inputs, including uniform sieve constants. There is no lower bound on the weight sum that implies infinitely many primes.
+\item A small-factor draft uses the zero-free region $\Re s>31/32$ for Dedekind zeta functions reported by Cureton and Thorner \cite{CT}, with additional intermediate estimates. It reports a positive proportion of prime exponents whose Mersenne values have no prime factors $q\le p^{1+1/169}$ in a doubling interval. This is a dependent, unverified draft assertion; the full chain of estimates has not been reproduced. The gap to factors of size $2^{p/2}$ remains.
+\item A different fixed-coordinate approach uses character sums and binary-code weights. Recorded finite-field congruence identities and finite experiments do not supply the required nonvanishing at a single coordinate infinitely often. In inverse-sum approaches, square-frequency contributions alone can be misleading because nonsquare frequencies may cancel them. The three-sample estimate above addresses a detection problem, not the frequency problem.
+\end{itemize}
+Both Theorems~\ref{thm:fourier} and \ref{thm:corr} concern individual exponents. The decisive outstanding question is a lower bound for prime-producing exponents obtained independently of target primality or an equivalent counting assumption. No estimated percentage of completion is warranted. Research was paused on 17 December 2026.
+\paragraph{Provenance and scope.}
+The arguments and manuscript were generated by ChatGPT/Codex during a user-directed research exploration; this note was edited and checked by ChatGPT. Human understanding of the details has not been assessed. The two main proofs are reproduced in full and the arithmetic checks are finite tests only. Neither the general proofs in this note nor the entire prior archive have been independently kernel-checked. Novelty relative to the literature has not been established. Feedback and corrections are welcome. The companion source and tests are maintained at \url{https://github.com/k8-glitch/mersenne-rigidity} in \texttt{research/2026-12-17/}. This note is distinct from the repository's earlier 2-adic rigidity theorem.
+\begin{thebibliography}{9}
+\bibitem{CT} D. Cureton and J. Thorner, \emph{A quasi-Riemann hypothesis for Dedekind zeta functions}, version 2, 12 October 2026, \url{https://hexagonmath.org/2610.00200v2}. Cited for the reported zero-free region only.
+\end{thebibliography}
+\end{document}
