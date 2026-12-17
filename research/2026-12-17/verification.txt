@@ -1,0 +1,23 @@
+p=3: V=1, I=1, bound=0.124246289584 (floating point)
+p=5: V=1, I=1, bound=0.0503146131374 (floating point)
+p=7: V=1, I=1, bound=0.0270580808428 (floating point)
+p=11: V=1.58880699876e-63, I=0, bound=0.0115086355191 (floating point)
+p=13: V=1, I=1, bound=0.00835125951938 (floating point)
+p=17: V=1, I=1, bound=0.00496985158337 (floating point)
+p=19: V=1, I=1, bound=0.00400267468088 (floating point)
+p=5: correlations=[0, 0, 0] (exact integers)
+p=7: correlations=[0, 0, 0] (exact integers)
+p=11: correlations=[-8, 8, 0] (exact integers)
+p=13: correlations=[0, 0, 0] (exact integers)
+p=17: correlations=[0, 0, 0] (exact integers)
+p=19: correlations=[0, 0, 0] (exact integers)
+p=23: correlations=[-16, -16, -24] (exact integers)
+p=29: correlations=[-88, -24, -136] (exact integers)
+p=31: correlations=[0, 0, 0] (exact integers)
+p=37: correlations=[-32, -32, -56] (exact integers)
+p=41: correlations=[24, 104, 320] (exact integers)
+n=59, u=7: distinct split primes [1063, 74713, 7258390081]
+n=37, u=1: distinct split primes [223, 616318177]
+H_37(1)=2: [(185341, 3357), (142357, 137085)]
+H_59(1)=0 by the prime-divisor obstruction.
+PASS: finite checks only.
